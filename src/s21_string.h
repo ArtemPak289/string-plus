@@ -13,7 +13,7 @@
 typedef unsigned long s21_size_t;
 
 // Переопределённый NULL
-#define S21_NULL ((char *)0)
+#define S21_NULL ((void *)0)
 // СПЕЦИФИКАТОРЫ ДЛЯ ФОРМАТИРОВАНИЯ
 typedef struct {
   int minus;          // Флаг '-'
@@ -134,12 +134,6 @@ char *s21_strpbrk(const char *s, const char *mask);
 char *s21_strrchr(const char *s, int c);
 char *s21_strstr(const char *hay, const char *needle);
 char *s21_strtok(char *s, const char *delim);
-
-// ПРОТОТИПЫ ФУНКЦИЙ SPRINTF / SSCANF
-
-int s21_sprintf(char *buf, const char *format, ...);
-int s21_sprintf_extended(char *buf, const char *format, ...);
-int s21_sscanf(const char *s, const char *format, ...);
 
 // ДОПОЛНИТЕЛЬНЫЕ ФУНКЦИИ
 

@@ -134,8 +134,11 @@ char *s21_strpbrk(const char *s, const char *mask);
 char *s21_strrchr(const char *s, int c);
 char *s21_strstr(const char *hay, const char *needle);
 char *s21_strtok(char *s, const char *delim);
+// sprintf and sscanf
 
-// ДОПОЛНИТЕЛЬНЫЕ ФУНКЦИИ
+int s21_sprintf(char *buf, const char *format, ...);
+int s21_sprintf_extended(char *buf, const char *format, ...);
+int s21_sscanf(const char *s, const char *format, ...);
 
 void *s21_to_upper(const char *s);
 void *s21_to_lower(const char *s);

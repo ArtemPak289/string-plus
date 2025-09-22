@@ -1,5 +1,4 @@
-#include <stdarg.h>
-#include <stdint.h>
+#include "s21_string.h"
 
 // проверка на цифру
 static int ch_is_digit(char c) { return (c >= '0' && c <= '9'); }

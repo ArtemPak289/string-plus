@@ -8,6 +8,7 @@ char *s21_strpbrk(const char *s1, const char *s2) {
   }
   return S21_NULL;
 }
+
 char *s21_strrchr(const char *str, int c) {
   if (!str) return S21_NULL;
   char *res = S21_NULL;
@@ -16,6 +17,7 @@ char *s21_strrchr(const char *str, int c) {
   } while (*str++);
   return res;
 }
+
 char *s21_strstr(const char *haystack, const char *needle) {
   if (!haystack || !needle) return S21_NULL;
   if (!*needle) return (char *)haystack;

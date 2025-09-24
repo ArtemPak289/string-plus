@@ -1,4 +1,3 @@
-# Пути
 SRC_DIR     = src
 OBJ_DIR     = $(SRC_DIR)/obj
 

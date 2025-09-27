@@ -19,7 +19,7 @@ static const char *s21_strchr(const char *txt, int ch) {
   return S21_NULL;
 }
 
-// 🔤 s21_to_upper
+// s21_to_upper
 void *s21_to_upper(const char *src) {
   if (!src) return S21_NULL;
   s21_size_t length = s21_strlen(src);
@@ -35,7 +35,7 @@ void *s21_to_upper(const char *src) {
   return copy;
 }
 
-// 🔡 s21_to_lower
+// s21_to_lower
 void *s21_to_lower(const char *src) {
   if (!src) return S21_NULL;
   s21_size_t length = s21_strlen(src);
@@ -48,7 +48,7 @@ void *s21_to_lower(const char *src) {
   return copy;
 }
 
-// ➕ s21_insert
+// s21_insert
 void *s21_insert(const char *origin, const char *extra, s21_size_t position) {
   if (!origin || !extra || position > s21_strlen(origin)) return S21_NULL;
   s21_size_t len_o = s21_strlen(origin);
@@ -63,7 +63,7 @@ void *s21_insert(const char *origin, const char *extra, s21_size_t position) {
   return res;
 }
 
-// ✂️ s21_trim
+// s21_trim
 void *s21_trim(const char *text, const char *cutset) {
   if (!text) return S21_NULL;
   if (!cutset) cutset = " \t\n\r\f\v";

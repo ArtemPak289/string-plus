@@ -1,5 +1,5 @@
 #include "s21_string.h"
-// ================= MEMORY UTILS =================
+// MEMORY UTILS
 
 void *s21_memchr(const void *str, int c, s21_size_t n) {
   const unsigned char *cur = (const unsigned char *)str;
@@ -41,7 +41,7 @@ void *s21_memset(void *str, int c, s21_size_t n) {
   return str;
 }
 
-// ================= STRING UTILS =================
+// STRING UTILS
 
 s21_size_t s21_strlen(const char *str) {
   s21_size_t res = 0;
@@ -111,7 +111,7 @@ s21_size_t s21_strcspn(const char *s1, const char *s2) {
   return cnt;
 }
 
-// ================= STRERROR =================
+// STRERROR
 
 char *s21_strerror(int errnum) {
   static char buf[50];

@@ -80,7 +80,7 @@ help:
 	@echo "Доступные цели:"
 	@echo " make - сборка библиотеки"
 	@echo " make test - запуск базовых тестов"
-	@echo " make test_comprehensive - запуск расширенных тестов"
+	@echo " make test_comprehensive - запуск расширенныclearх тестов"
 	@echo " make test_all - запуск всех тестов"
 	@echo " make gcov_report - отчёт покрытия кода"
 	@echo " make clean - очистка проекта"

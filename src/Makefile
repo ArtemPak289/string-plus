@@ -7,7 +7,7 @@ CC          = gcc
 CFLAGS      = -Wall -Wextra -Werror -std=c11 $(shell pkg-config --cflags check)
 GCOV_FLAGS  = --coverage
 MATH_FLAGS  = -lm
-CHECK_FLAGS = $(shell pkg-config --libs check)
+CHECK_FLAGS = $(shell pkg-config --libs check) $(MATH_FLAGS)
 
 # Исходники и объектники
 SRC_FILES   = s21_string.c s21_sprintf.c s21_string_bonus.c s21_sscanf.c s21_another_string.c
@@ -19,6 +19,7 @@ HEADER      = s21_string.h
 TEST_SRC        = s21_string_test.c
 TEST_OBJ        = $(OBJ_DIR)/s21_string_test.o
 TEST_EXEC       = $(OBJ_DIR)/s21_string_test
+GCOV_EXEC       = $(OBJ_DIR)/s21_string_test_gcov
 
 COMP_TEST_SRC   = s21_comprehensive.c
 COMP_TEST_OBJ   = $(OBJ_DIR)/s21_comprehensive.o
@@ -26,8 +27,6 @@ COMP_TEST_EXEC  = $(OBJ_DIR)/s21_comprehensive_test
 
 # Библиотека
 LIB_NAME    = s21_string.a
-GCOV_OBJ    = $(SRC_FILES:.c=_gcov.o)
-GCOV_EXEC   = $(OBJ_DIR)/s21_string_test_gcov
 
 .PHONY: all clean test test_comprehensive test_all gcov_report help
 
@@ -57,19 +56,16 @@ test_all: test test_comprehensive
 # Покрытие кода
 gcov_report: clean
 	@mkdir -p $(OBJ_DIR)
-	$(CC) $(CFLAGS) $(GCOV_FLAGS) -c s21_string.c -o $(OBJ_DIR)/s21_string.o
-	$(CC) $(CFLAGS) $(GCOV_FLAGS) -c s21_sprintf.c -o $(OBJ_DIR)/s21_sprintf.o
-	$(CC) $(CFLAGS) $(GCOV_FLAGS) -c s21_string_bonus.c -o $(OBJ_DIR)/s21_string_bonus.o
-	$(CC) $(CFLAGS) $(GCOV_FLAGS) -c s21_sscanf.c -o $(OBJ_DIR)/s21_sscanf.o
-	$(CC) $(CFLAGS) $(GCOV_FLAGS) -c s21_another_string.c -o $(OBJ_DIR)/s21_another_string.o
-	ar rcs $(LIB_NAME) $(OBJ_DIR)/*.o
-	ranlib $(LIB_NAME)
-	$(CC) $(CFLAGS) $(GCOV_FLAGS) $(TEST_SRC) $(LIB_NAME) $(CHECK_FLAGS) -o $(GCOV_EXEC)
+	$(foreach src,$(SRCS),$(CC) $(CFLAGS) $(GCOV_FLAGS) -c $(src) -o $(OBJ_DIR)/$(notdir $(src:.c=.o));)
+	$(CC) $(CFLAGS) $(GCOV_FLAGS) -c $(TEST_SRC) -o $(TEST_OBJ)
+	$(CC) $(CFLAGS) $(GCOV_FLAGS) $(TEST_OBJ) $(OBJS) $(CHECK_FLAGS) -o $(GCOV_EXEC)
 	./$(GCOV_EXEC)
-	gcov $(SRC_DIR)/*.c
+	@gcov -o $(OBJ_DIR)/ $(SRCS)
 	@if command -v lcov >/dev/null 2>&1; then \
-		lcov -t "s21_string_full" -o coverage.info -c -d . --no-external; \
-		genhtml -o gcov_report coverage.info; \
+		lcov -t "s21_string_full" -o coverage.info -c -d $(OBJ_DIR)/ \
+		     --no-external --ignore-errors empty,mismatch,source \
+		     --base-directory $(SRC_DIR); \
+		genhtml -o gcov_report coverage.info --ignore-errors source --legend --title "s21_string Coverage"; \
 	else \
 		echo "Установите lcov (brew install lcov)"; \
 	fi
@@ -77,7 +73,7 @@ gcov_report: clean
 
 # Очистка
 clean:
-	rm -rf $(OBJ_DIR) *.gcno *.gcda *.gcov *.info gcov_report
+	rm -rf $(OBJ_DIR) *.gcov *.info gcov_report
 	rm -f $(LIB_NAME)
 
 help:

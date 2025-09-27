@@ -5,8 +5,8 @@
 #include <stdarg.h>  // работа с переменным числом аргументов
 #include <stddef.h>  // базовые служебные типы (size_t and NULL)
 #include <stdint.h>  // фиксированные целочисленные типы
+#include <stdio.h>
 #include <stdlib.h>  // память, преобразования, случайные числа
-
 // Собственный тип для размеров
 typedef unsigned long s21_size_t;
 

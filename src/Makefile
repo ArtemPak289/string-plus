@@ -4,10 +4,10 @@ OBJ_DIR     = obj
 
 # Компилятор и флаги
 CC          = gcc
-CFLAGS      = -Wall -Wextra -Werror -std=c11
+CFLAGS      = -Wall -Wextra -Werror -std=c11 $(shell pkg-config --cflags check)
 GCOV_FLAGS  = --coverage
 MATH_FLAGS  = -lm
-CHECK_FLAGS = -lcheck -lm -lpthread -lrt -lsubunit
+CHECK_FLAGS = $(shell pkg-config --libs check)
 
 # Исходники и объектники
 SRC_FILES   = s21_string.c s21_sprintf.c s21_string_bonus.c s21_sscanf.c s21_another_string.c
@@ -20,8 +20,8 @@ TEST_SRC        = s21_string_test.c
 TEST_OBJ        = $(OBJ_DIR)/s21_string_test.o
 TEST_EXEC       = $(OBJ_DIR)/s21_string_test
 
-COMP_TEST_SRC   = s21_comprehensive_test.c
-COMP_TEST_OBJ   = $(OBJ_DIR)/s21_comprehensive_test.o
+COMP_TEST_SRC   = s21_comprehensive.c
+COMP_TEST_OBJ   = $(OBJ_DIR)/s21_comprehensive.o
 COMP_TEST_EXEC  = $(OBJ_DIR)/s21_comprehensive_test
 
 # Библиотека
@@ -45,11 +45,11 @@ $(OBJ_DIR)/%.o: $(SRC_DIR)/%.c $(HEADER)
 
 # Тесты
 test: $(LIB_NAME) $(TEST_OBJ)
-	$(CC) $(CFLAGS) $(TEST_OBJ) $(CHECK_FLAGS) $(LIB_NAME) -o $(TEST_EXEC)
+	$(CC) $(CFLAGS) $(TEST_OBJ) $(LIB_NAME) $(CHECK_FLAGS) -o $(TEST_EXEC)
 	./$(TEST_EXEC)
 
 test_comprehensive: $(LIB_NAME) $(COMP_TEST_OBJ)
-	$(CC) $(CFLAGS) $(COMP_TEST_OBJ) $(CHECK_FLAGS) $(LIB_NAME) -o $(COMP_TEST_EXEC)
+	$(CC) $(CFLAGS) $(COMP_TEST_OBJ) $(LIB_NAME) $(CHECK_FLAGS) -o $(COMP_TEST_EXEC)
 	./$(COMP_TEST_EXEC)
 
 test_all: test test_comprehensive
@@ -80,7 +80,7 @@ help:
 	@echo "Доступные цели:"
 	@echo " make - сборка библиотеки"
 	@echo " make test - запуск базовых тестов"
-	@echo " make test_comprehensive - запуск расширенныclearх тестов"
+	@echo " make test_comprehensive - запуск расширенных тестов"
 	@echo " make test_all - запуск всех тестов"
 	@echo " make gcov_report - отчёт покрытия кода"
 	@echo " make clean - очистка проекта"

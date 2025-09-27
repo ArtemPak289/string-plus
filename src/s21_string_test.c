@@ -1,9 +1,6 @@
-#include <check.h>
-#include <stdio.h>
-#include <stdlib.h>
-#include <string.h>
-
 #include "s21_string.h"
+
+#include <check.h>
 
 // STRLEN
 START_TEST(strlen_normal) {

@@ -55,21 +55,25 @@ test_comprehensive: $(LIB_NAME) $(COMP_TEST_OBJ)
 test_all: test test_comprehensive
 
 # Покрытие кода
-%_gcov.o: %.c $(HEADER)
-	$(CC) $(CFLAGS) $(GCOV_FLAGS) -c $< -o $@
-
-gcov_report: clean $(GCOV_OBJ)
-	$(CC) $(CFLAGS) $(GCOV_FLAGS) $(TEST_SRC) $(GCOV_OBJ) $(CHECK_FLAGS) -o $(GCOV_EXEC)
-	$(CC) $(CFLAGS) $(GCOV_FLAGS) $(COMP_TEST_SRC) $(GCOV_OBJ) $(CHECK_FLAGS) -o $(OBJ_DIR)/s21_comprehensive_test_gcov
+gcov_report: clean
+	@mkdir -p $(OBJ_DIR)
+	$(CC) $(CFLAGS) $(GCOV_FLAGS) -c s21_string.c -o $(OBJ_DIR)/s21_string.o
+	$(CC) $(CFLAGS) $(GCOV_FLAGS) -c s21_sprintf.c -o $(OBJ_DIR)/s21_sprintf.o
+	$(CC) $(CFLAGS) $(GCOV_FLAGS) -c s21_string_bonus.c -o $(OBJ_DIR)/s21_string_bonus.o
+	$(CC) $(CFLAGS) $(GCOV_FLAGS) -c s21_sscanf.c -o $(OBJ_DIR)/s21_sscanf.o
+	$(CC) $(CFLAGS) $(GCOV_FLAGS) -c s21_another_string.c -o $(OBJ_DIR)/s21_another_string.o
+	ar rcs $(LIB_NAME) $(OBJ_DIR)/*.o
+	ranlib $(LIB_NAME)
+	$(CC) $(CFLAGS) $(GCOV_FLAGS) $(TEST_SRC) $(LIB_NAME) $(CHECK_FLAGS) -o $(GCOV_EXEC)
 	./$(GCOV_EXEC)
-	./$(OBJ_DIR)/s21_comprehensive_test_gcov
 	gcov $(SRC_DIR)/*.c
 	@if command -v lcov >/dev/null 2>&1; then \
 		lcov -t "s21_string_full" -o coverage.info -c -d . --no-external; \
 		genhtml -o gcov_report coverage.info; \
 	else \
-		echo "Установите lcov (sudo apt-get install lcov)"; \
+		echo "Установите lcov (brew install lcov)"; \
 	fi
+
 
 # Очистка
 clean:

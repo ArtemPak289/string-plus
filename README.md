@@ -9,6 +9,12 @@
 
 ---
 
+## Letterpress · optional local demo
+
+Run `python3 demo/server.py` from the repository root on Linux with Python 3.10+ and a C11 compiler (`cc`). Open [127.0.0.1:8213](http://127.0.0.1:8213/). The demo builds into a temporary directory, listens only on the loopback interface and uses no third-party Python packages. Press Ctrl+C to stop it.
+
+Uppercase and lowercase transform ASCII letters. Trim removes leading and trailing ASCII whitespace. Append inserts a suffix at the byte length of the UTF-8 input. The hex view shows the first 24 output bytes.
+
 ## 📖 About
 
 `s21_string+` is a pet project where I reimplemented the entire `string.h` standard library from scratch — no calls to the originals allowed. On top of that, I built my own versions of `sprintf` and `sscanf` with full format-specifier support, plus a handful of C#-inspired string utilities like `to_upper`, `to_lower`, `insert`, and `trim`.

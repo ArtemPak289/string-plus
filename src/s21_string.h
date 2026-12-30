@@ -36,7 +36,6 @@ typedef struct {
 // СПИСКИ СООБЩЕНИЙ ОБ ОШИБКАХ
 
 #ifdef __linux__
-#define S21_ERRLIST_SIZE 134
 static const char *s21_errlist[]
     __attribute__((unused)) = {"Успех",
                                "Операция не разрешена",
@@ -73,8 +72,7 @@ static const char *s21_errlist[]
                                "Обрыв канала",
                                "Аргумент вне области определения",
                                "Математический результат не представим"};
-#elif __APPLE__
-#define S21_ERRLIST_SIZE 107
+#else
 static const char *s21_errlist[]
     __attribute__((unused)) = {"Неопределенная ошибка: 0",
                                "Операция не разрешена",
@@ -112,6 +110,7 @@ static const char *s21_errlist[]
                                "Числовой аргумент вне области",
                                "Результат слишком большой"};
 #endif
+#define S21_ERRLIST_SIZE (sizeof(s21_errlist) / sizeof(s21_errlist[0]))
 
 // Работа с памятью
 void *s21_memchr(const void *s, int c, s21_size_t n);

@@ -1,12 +1,8 @@
 #include "s21_string.h"
 char *s21_strpbrk(const char *s1, const char *s2) {
   if (!s1 || !s2) return S21_NULL;
-  for (; *s1; s1++) {
-    for (const char *p = s2; *p; p++) {
-      if (*s1 == *p) return (char *)s1;
-    }
-  }
-  return S21_NULL;
+  s21_size_t offset = s21_strcspn(s1, s2);
+  return s1[offset] ? (char *)(s1 + offset) : S21_NULL;
 }
 
 char *s21_strrchr(const char *str, int c) {

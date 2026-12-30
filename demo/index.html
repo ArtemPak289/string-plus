@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Letterpress · Work with text</title>
+    <link rel="stylesheet" href="/style.css" />
+  </head>
+  <body>
+    <header>
+      <strong><i aria-hidden="true">Aa</i>Letterpress</strong
+      ><small>String tools / C11</small>
+    </header>
+    <main>
+      <div class="intro">
+        <h1>Work with text</h1>
+        <p>
+          Transform ASCII letters, trim whitespace or append a suffix. Other
+          UTF-8 characters stay intact.
+        </p>
+      </div>
+      <form>
+        <section>
+          <div class="row">
+            <label for="text" class="label">Source</label
+            ><button type="button" id="clear">Clear</button>
+          </div>
+          <textarea id="text" rows="4" maxlength="2048" spellcheck="false">
+The quick brown fox
+jumps over the lazy dog.</textarea
+          ><label for="op" class="label">Function</label
+          ><select id="op">
+            <option value="to_upper">Uppercase</option>
+            <option value="to_lower">Lowercase</option>
+            <option value="trim">Trim spaces</option>
+            <option value="insert">Append text</option></select
+          ><input
+            id="extra"
+            hidden
+            aria-label="Suffix"
+            placeholder="Text to add at the end"
+            maxlength="128"
+          /><button class="action">Transform →</button>
+        </section>
+        <section class="out">
+          <div class="row">
+            <small>Output</small
+            ><button type="button" id="copy">Copy text</button>
+          </div>
+          <output></output>
+          <div id="meta"></div>
+          <small>UTF-8 · first 24 bytes</small>
+          <div id="hex"></div>
+        </section>
+      </form>
+      <p role="alert" id="alert"></p>
+    </main>
+    <footer>
+      <span>s21_string · UTF-8 bytes</span
+      ><span>ArtemPak289 / string-plus</span>
+    </footer>
+    <script src="/app.js"></script>
+  </body>
+</html>

@@ -1,3 +1,4 @@
+#include <limits.h>
 #include "s21_string.h"
 
 #include <check.h>
@@ -225,6 +226,21 @@ START_TEST(strerror_inv) {
 }
 END_TEST
 
+START_TEST(error_bounds) {
+  ck_assert_ptr_nonnull(s21_strstr(s21_strerror(S21_ERRLIST_SIZE), "Неизвестная"));
+  ck_assert_ptr_nonnull(s21_strstr(s21_strerror(INT_MIN), "-2147483648"));
+  ck_assert_ptr_nonnull(s21_strstr(s21_strerror(100), "100"));
+}
+END_TEST
+
+START_TEST(byte_search) {
+  const char *text = "abc\xff" "z";
+  ck_assert_uint_eq(s21_strcspn(text, "\xff"), 3);
+  ck_assert_ptr_eq(s21_strpbrk(text, "\xff"), text + 3);
+  ck_assert_ptr_null(s21_strpbrk(text, ""));
+}
+END_TEST
+
 Suite *s21_suite(void) {
   Suite *s = suite_create("s21_string");
   TCase *tc;
@@ -256,7 +272,8 @@ Suite *s21_suite(void) {
   ADD(sprintf, tcase_add_test(tc, sprintf_char);
       tcase_add_test(tc, sprintf_str); tcase_add_test(tc, sprintf_int);
       tcase_add_test(tc, sprintf_float);)
-  ADD(strerror, tcase_add_test(tc, strerror_val);
+  ADD(bytes, tcase_add_test(tc, byte_search);)
+  ADD(strerror, tcase_add_test(tc, error_bounds); tcase_add_test(tc, strerror_val);
       tcase_add_test(tc, strerror_inv);)
   return s;
 }

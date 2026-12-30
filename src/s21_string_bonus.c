@@ -1,23 +1,4 @@
-#include <stdlib.h>
-
-#define S21_NULL ((void *)0)
-typedef unsigned long s21_size_t;
-
-static s21_size_t s21_strlen(const char *s) {
-  s21_size_t length = 0;
-  if (s) {
-    while (s[length]) length++;
-  }
-  return length;
-}
-
-static const char *s21_strchr(const char *txt, int ch) {
-  while (*txt) {
-    if (*txt == ch) return txt;
-    txt++;
-  }
-  return S21_NULL;
-}
+#include "s21_string.h"
 
 // s21_to_upper
 void *s21_to_upper(const char *src) {
@@ -25,7 +6,7 @@ void *s21_to_upper(const char *src) {
   s21_size_t length = s21_strlen(src);
   char *copy = (char *)malloc(length + 1);
   if (!copy) return S21_NULL;
-  for (s21_size_t pos = 0; !(pos > length); pos++) {
+  for (s21_size_t pos = 0; pos <= length; pos++) {
     char sym = src[pos];
     if (sym >= 'a' && sym <= 'z')
       copy[pos] = sym - ('a' - 'A');
@@ -50,9 +31,10 @@ void *s21_to_lower(const char *src) {
 
 // s21_insert
 void *s21_insert(const char *origin, const char *extra, s21_size_t position) {
-  if (!origin || !extra || position > s21_strlen(origin)) return S21_NULL;
+  if (!origin || !extra) return S21_NULL;
   s21_size_t len_o = s21_strlen(origin);
   s21_size_t len_e = s21_strlen(extra);
+  if (position > len_o || len_e >= SIZE_MAX - len_o) return S21_NULL;
   char *res = (char *)malloc(len_o + len_e + 1);
   if (!res) return S21_NULL;
 
